@@ -5,3 +5,7 @@ HShriHarshaResume.pdf
 .vercel/
 .vercel
 .env*
+
+# Local-only design work and notes
+mockups/
+PLAN.md
