@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>2 · Systems Console</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0B0D10;color:#D4D4D8;font:15px/1.6 Inter,sans-serif}
+.m{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+nav{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid #1F2328;font:13px 'JetBrains Mono'}
+nav .p{color:#4ADE80}nav .l{display:flex;gap:24px;color:#8B949E}
+.term{margin-top:56px;background:#0F1217;border:1px solid #1F2328;border-radius:12px;overflow:hidden}
+.bar{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid #1F2328;align-items:center}
+.bar i{width:11px;height:11px;border-radius:50%;background:#30363D;display:block}
+.bar span{margin-left:12px;font:12px 'JetBrains Mono';color:#6E7681}
+.tb{padding:28px 32px;font:15px/1.9 'JetBrains Mono'}
+.g{color:#4ADE80}.c{color:#6E7681}.y{color:#FBBF24}.b{color:#60A5FA}
+.big{font:700 46px/1.15 Inter;color:#F4F4F5;margin:10px 0 6px;letter-spacing:-.02em}
+.cursor{display:inline-block;width:10px;height:20px;background:#4ADE80;vertical-align:-3px}
+.btns{display:flex;gap:10px;margin-top:22px}
+.btn{font:13px 'JetBrains Mono';padding:9px 16px;border:1px solid #30363D;border-radius:7px;color:#E6EDF3}
+.btn.p{background:#4ADE80;color:#052E16;border-color:#4ADE80;font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.mt{background:#0F1217;border:1px solid #1F2328;border-radius:10px;padding:18px}
+.mt b{font:700 28px 'JetBrains Mono';color:#F4F4F5;display:block}.mt span{font:12px 'JetBrains Mono';color:#8B949E}
+h2{font:13px 'JetBrains Mono';color:#8B949E;margin:56px 0 18px}h2 b{color:#4ADE80}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s{background:#0F1217;border:1px solid #1F2328;border-radius:10px;padding:20px}
+.s .h{display:flex;justify-content:space-between;font:13px 'JetBrains Mono'}
+.st{color:#4ADE80}.st:before{content:"● "}
+.s h3{font:600 19px Inter;color:#F4F4F5;margin:12px 0 6px}
+.s p{color:#8B949E;font-size:14px}
+.tags{margin-top:14px;font:12px 'JetBrains Mono';color:#60A5FA}
+.log{margin-top:16px;background:#0F1217;border:1px solid #1F2328;border-radius:10px;padding:18px 22px;font:13px/2 'JetBrains Mono'}
+</style></head><body><div class="wrap">
+<nav><span class="p">~/shriharsha</span><div class="l"><span>experience</span><span>projects</span><span>tools</span><span>writing</span><span>resume.pdf</span><span>[⌘K]</span></div></nav>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>zsh — whoami</span></div><div class="tb">
+<div><span class="g">$</span> whoami</div>
+<div class="big">H Shri Harsha</div>
+<div>Software Engineer <span class="c">@</span> <span class="b">Boeing</span> <span class="c">·</span> backend &amp; distributed systems</div>
+<div class="c"># event-driven backends on AWS: idempotent, retried, dead-lettered</div>
+<div><span class="g">$</span> status <span class="y">--hiring</span></div>
+<div><span class="g">●</span> open to backend / platform roles <span class="c">· IIIT Dharwad '26 · India</span> <span class="cursor"></span></div>
+<div class="btns"><span class="btn p">./resume.pdf</span><span class="btn">github</span><span class="btn">linkedin</span><span class="btn">leetcode</span><span class="btn">mail</span></div>
+</div></div>
+<div class="metrics"><div class="mt"><b>10k+</b><span>events/day · SQS</span></div><div class="mt"><b>2d→2h</b><span>release time</span></div><div class="mt"><b>400+</b><span>platform users</span></div><div class="mt"><b>758</b><span>leetcode solved · 1647</span></div></div>
+<h2><b>$</b> kubectl get projects -o wide</h2>
+<div class="svc">
+<div class="s"><div class="h"><span>opssense</span><span class="st">running</span></div><h3>K8s incident AI</h3><p>Tiny GPT trained from scratch diagnoses ~45 outage types; human-approved repairs with rollback.</p><div class="tags">pytorch · eks · terraform · pgvector</div></div>
+<div class="s"><div class="h"><span>mlera</span><span class="st">running</span></div><h3>No-code ML platform</h3><p>Fault-tolerant AWS: ALB, Lambda, SQS-buffered writes, Redis, RDS, SNS notifications.</p><div class="tags">aws · fastapi · react · redis</div></div>
+<div class="s"><div class="h"><span>notification-svc</span><span class="st">running</span></div><h3>Notification microservice</h3><p>Email, FCM and APN delivery over Kafka, with a dead-letter queue persisted to Cassandra.</p><div class="tags">fastapi · kafka · cassandra</div></div>
+</div>
+<h2><b>$</b> git log --oneline experience</h2>
+<div class="log">
+<div><span class="y">2026</span>  Software Engineer I · Boeing — <span class="c">SQS workflow backend, transactional outbox, DLQs</span></div>
+<div><span class="y">2026</span>  Built agent-driven issue tracker (MCP) — <span class="c">preview-then-confirm writes, 43 properties tested</span></div>
+<div><span class="y">2025</span>  Software Developer Apprentice · Boeing — <span class="c">CI/CD analytics ETL, Neo4j graph explorer</span></div>
+<div><span class="y">2022</span>  B.Tech CSE · IIIT Dharwad — <span class="c">CGPA 8.68</span></div>
+</div><div style="height:60px"></div>
+</div></body></html>

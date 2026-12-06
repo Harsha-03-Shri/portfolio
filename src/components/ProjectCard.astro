@@ -1,0 +1,17 @@
+---
+import Flow from './Flow.astro';
+interface Props { p: { slug: string; title: string; text: string; stack: string[]; caseStudy?: boolean; github?: string; cols: string[][] } }
+const { p } = Astro.props;
+---
+<article class="card">
+  <div class="diag"><Flow cols={p.cols} /></div>
+  <div class="body">
+    <h3>{p.title}</h3>
+    <p>{p.text}</p>
+    <div class="chips">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>
+    <div class="more">
+      {p.caseStudy && <a href={`/projects/${p.slug}`}>Read case study →</a>}
+      {p.github && <a href={p.github} target="_blank" rel="noopener">GitHub ↗</a>}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,16 @@
+{
+  "name": "shriharsha-portfolio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "check:content": "bash scripts/check-confidential.sh && bash scripts/check-placeholders.sh",
+    "build": "bash scripts/check-placeholders.sh && astro build",
+    "build:draft": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "mermaid": "^12.4.1"
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>5 · Swiss Minimal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#0A0A0A;font:16px/1.5 'Inter Tight',sans-serif}
+.wrap{padding:0 56px}
+nav{display:grid;grid-template-columns:repeat(12,1fr);padding:26px 0;font-size:14px;border-bottom:2px solid #0A0A0A}
+nav b{grid-column:span 4}nav span{grid-column:span 2}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding:56px 0 40px;border-bottom:1px solid #0A0A0A}
+.hero h1{grid-column:1/12;font-weight:800;font-size:124px;line-height:.9;letter-spacing:-.05em}
+.hero h1 span{color:#E11D48}
+.hero .l{grid-column:1/5;margin-top:36px;font-size:20px;line-height:1.35}
+.hero .r{grid-column:7/13;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hero .r div{border-top:1px solid #0A0A0A;padding-top:8px}
+.hero .r b{font-size:40px;font-weight:800;letter-spacing:-.03em;display:block}
+.hero .r span{font-size:13px;color:#525252}
+.sec{display:grid;grid-template-columns:repeat(12,1fr);padding:30px 0;border-bottom:1px solid #0A0A0A}
+.sec .n{grid-column:1/3;font:13px 'JetBrains Mono';color:#E11D48}
+.sec .h{grid-column:3/6;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.sec .b{grid-column:6/13}
+.item{display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1px solid #E5E5E5;font-size:18px}
+.item:last-child{border:0}
+.item small{display:block;font-size:14px;color:#525252;margin-top:2px}
+.item em{font:13px 'JetBrains Mono';font-style:normal;color:#525252}
+.cta{display:flex;gap:28px;font-size:18px;font-weight:600}.cta span{border-bottom:2px solid #E11D48}
+</style></head><body><div class="wrap">
+<nav><b>H Shri Harsha</b><span>Work</span><span>Projects</span><span>Writing</span><span>Resume ↓</span></nav>
+<section class="hero"><h1>Backend<br>engineer<span>.</span></h1>
+<div class="l">Software Engineer at Boeing. I build event-driven backends and data pipelines on AWS that don't lose messages.<div class="cta" style="margin-top:24px"><span>Resume</span><span>GitHub</span><span>Email</span></div></div>
+<div class="r"><div><b>10k+</b><span>events a day, SQS + outbox</span></div><div><b>2d→2h</b><span>release execution time</span></div><div><b>400+</b><span>users on a platform I built</span></div><div><b>758</b><span>LeetCode solved · 1647 rating</span></div></div>
+</section>
+<section class="sec"><div class="n">01</div><div class="h">Experience</div><div class="b">
+<div class="item"><div>Software Engineer I, Boeing<small>Event-driven workflow backend · transactional outbox · DLQs · end-to-end data flow</small></div><em>2026—</em></div>
+<div class="item"><div>Software Developer Apprentice, Boeing<small>CI/CD analytics ETL + real-time dashboard · Neo4j graph explorer, 2M+ variables</small></div><em>2025—26</em></div>
+</div></section>
+<section class="sec"><div class="n">02</div><div class="h">Projects</div><div class="b">
+<div class="item"><div>OpsSense<small>Self-trained transformer that diagnoses Kubernetes incidents; human-approved repairs with rollback</small></div><em>PyTorch · EKS ↗</em></div>
+<div class="item"><div>MLera<small>No-code ML teaching platform on fault-tolerant AWS</small></div><em>AWS · FastAPI ↗</em></div>
+<div class="item"><div>Notification microservice<small>Email / FCM / APN over Kafka, DLQ in Cassandra</small></div><em>Kafka ↗</em></div>
+</div></section>
+<section class="sec"><div class="n">03</div><div class="h">Tools I built at work</div><div class="b">
+<div class="item"><div>Agent-driven issue tracker<small>MCP server + CLI · preview-then-confirm writes · 43 tested properties</small></div><em>TypeScript</em></div>
+<div class="item"><div>MDtoPDF<small>Zero-install Markdown → PDF in the browser</small></div><em>Live demo ↗</em></div>
+</div></section>
+</div></body></html>

@@ -1,0 +1,21 @@
+---
+// A small left-to-right diagram: each column holds one or more boxes, and every box
+// links to every box in the next column. The last column is highlighted.
+interface Props { cols: string[][] }
+const { cols } = Astro.props;
+const W = 440, H = 130, bw = 88, bh = 30;
+const gap = (W - bw * cols.length) / (cols.length - 1);
+const pos = cols.map((col, i) => col.map((label, j) => ({
+  label, x: i * (bw + gap), y: (H / (col.length + 1)) * (j + 1) - bh / 2,
+})));
+const edges = pos.slice(0, -1).flatMap((col, i) => col.flatMap((a) => pos[i + 1].map((b) => ({ a, b }))));
+---
+<svg viewBox={`-2 0 ${W + 4} ${H}`} width="100%" style="max-width:440px" role="img" aria-label={cols.map((c) => c.join(' and ')).join(' to ')}>
+  {edges.map(({ a, b }) => <path d={`M${a.x + bw} ${a.y + bh / 2} L${b.x} ${b.y + bh / 2}`} stroke="var(--box-line)" fill="none" />)}
+  {pos.flatMap((col, i) => col.map((n) => (
+    <g>
+      <rect x={n.x} y={n.y} width={bw} height={bh} rx="6" fill="var(--box)" stroke={i === cols.length - 1 ? 'var(--accent)' : 'var(--box-line)'} />
+      <text x={n.x + bw / 2} y={n.y + bh / 2 + 4} text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)">{n.label}</text>
+    </g>
+  )))}
+</svg>

@@ -1,0 +1,51 @@
+---
+import Base from './Base.astro';
+interface Props { data: { title: string; summary: string; role: string; stack: string[]; links?: { github?: string; demo?: string } } }
+const { data } = Astro.props;
+---
+<Base title={data.title} description={data.summary}>
+  <a class="back" href="/">← Back to home</a>
+  <header class="cs-head">
+    <h1>{data.title}</h1>
+    <p class="sub">{data.summary}</p>
+    <div class="meta">
+      <span>{data.role}</span>
+      {data.links?.github && <><span>·</span><a href={data.links.github} target="_blank" rel="noopener">GitHub ↗</a></>}
+      {data.links?.demo && <><span>·</span><a href={data.links.demo}>Live demo ↗</a></>}
+    </div>
+    <div class="chips">{data.stack.map((s) => <span class="chip">{s}</span>)}</div>
+  </header>
+  <article class="prose"><slot /></article>
+</Base>
+
+<script>
+  import mermaid from 'mermaid';
+  const blocks = [...document.querySelectorAll<HTMLElement>('pre > code.language-mermaid')].map((code) => {
+    const div = document.createElement('div');
+    div.className = 'mermaid';
+    div.dataset.src = code.textContent ?? '';
+    code.parentElement!.replaceWith(div);
+    return div;
+  });
+  const render = async () => {
+    await document.fonts.ready;
+    const dark = document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({
+      startOnLoad: false, securityLevel: 'strict', theme: 'base', fontFamily: 'Inter, system-ui, sans-serif',
+      flowchart: { useMaxWidth: false }, sequence: { useMaxWidth: false }, state: { useMaxWidth: false },
+      themeVariables: dark
+        ? { darkMode: true, background: '#151518', primaryColor: '#1F1F23', primaryTextColor: '#F4F4F5', primaryBorderColor: '#52525B',
+            lineColor: '#71717A', clusterBkg: '#121215', clusterBorder: '#3F3F46', edgeLabelBackground: '#151518', textColor: '#D4D4D8',
+            actorBkg: '#1F1F23', actorBorder: '#52525B', actorTextColor: '#F4F4F5', signalColor: '#A1A1AA', signalTextColor: '#D4D4D8',
+            noteBkgColor: '#1F1F23', noteTextColor: '#D4D4D8', fontSize: '14px' }
+        : { primaryColor: '#FFFFFF', primaryTextColor: '#18181B', primaryBorderColor: '#A1A1AA', lineColor: '#71717A',
+            clusterBkg: '#F4F3EF', clusterBorder: '#D4D4D8', edgeLabelBackground: '#FFFFFF', textColor: '#3F3F46', fontSize: '14px' },
+    });
+    for (const [i, el] of blocks.entries()) {
+      try { el.innerHTML = (await mermaid.render(`m${i}-${Date.now()}`, el.dataset.src!)).svg; }
+      catch { el.textContent = el.dataset.src!; }
+    }
+  };
+  render();
+  document.addEventListener('themechange', render);
+</script>

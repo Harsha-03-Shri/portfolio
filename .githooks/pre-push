@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Blocks a push if any employer-internal term is in the site content.
+exec bash "$(git rev-parse --show-toplevel)/scripts/check-confidential.sh"

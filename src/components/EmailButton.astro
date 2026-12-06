@@ -1,0 +1,25 @@
+---
+// Copies the address on click (works for everyone, even without a mail app)
+// and keeps mailto: as the link target for people who do have one.
+import { profile } from '../data/profile';
+interface Props { label?: string; primary?: boolean }
+const { label = 'Email', primary = false } = Astro.props;
+---
+<a class:list={['btn', { primary }, 'email-btn']} href={`mailto:${profile.email}`} data-email={profile.email} data-label={label}
+   aria-label={`Email ${profile.email} (click to copy)`}>{label}</a>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.email-btn').forEach((a) => {
+    a.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const email = a.dataset.email!;
+      try {
+        await navigator.clipboard.writeText(email);
+        a.textContent = `Copied ${email} ✓`;
+      } catch {
+        a.textContent = email; // clipboard blocked: at least show the address
+      }
+      setTimeout(() => (a.textContent = a.dataset.label!), 2500);
+    });
+  });
+</script>

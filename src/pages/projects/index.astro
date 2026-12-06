@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/profile';
+---
+<Base title="Projects">
+  <header class="cs-head"><h1>Projects</h1><p class="sub">Things I've built to learn how systems work, from cloud backends to a model trained from scratch.</p></header>
+  <div class="cards" style="margin-top:40px">{projects.map((p) => <ProjectCard p={p} />)}</div>
+</Base>

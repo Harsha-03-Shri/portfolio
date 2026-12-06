@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import { profile, projects, tools } from '../data/profile';
+
+interface Props { title?: string; description?: string }
+const { title, description = `${profile.name}: ${profile.eyebrow}. ${profile.headline} ${profile.headlineAccent}` } = Astro.props;
+const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} · Backend Engineer`;
+
+const commands = [
+  { label: 'Home', href: '/', kind: 'page' },
+  { label: 'Experience', href: '/#experience', kind: 'section' },
+  { label: 'Projects', href: '/#projects', kind: 'section' },
+  { label: 'Tools I built at work', href: '/#tools', kind: 'section' },
+  { label: 'All projects', href: '/projects', kind: 'page' },
+  { label: 'Resume', href: '/resume', kind: 'page' },
+  ...projects.filter((p) => p.caseStudy).map((p) => ({ label: p.title, href: `/projects/${p.slug}`, kind: 'case study' })),
+  ...tools.map((t) => ({ label: t.title, href: `/tools/${t.slug}`, kind: 'case study' })),
+  { label: 'GitHub', href: profile.links.github, kind: 'link' },
+  { label: 'LeetCode', href: profile.links.leetcode, kind: 'link' },
+  ...(profile.links.linkedin ? [{ label: 'LinkedIn', href: profile.links.linkedin, kind: 'link' }] : []),
+  { label: 'Email (open Gmail draft)', href: `https://mail.google.com/mail/?view=cm&to=${profile.email}`, kind: 'link' },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: 'Software Engineer',
+    alumniOf: 'Indian Institute of Information Technology, Dharwad',
+    sameAs: [profile.links.github, profile.links.leetcode, profile.links.linkedin].filter(Boolean),
+  })} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="name" href="/">{profile.name}</a>
+      <div class="links">
+        <a class="hide-sm" href="/#experience">Experience</a>
+        <a class="hide-sm" href="/#projects">Projects</a>
+        <a class="hide-sm" href="/#tools">Tools</a>
+        <a href="/resume">Resume</a>
+        <button class="kbd" id="open-palette" aria-label="Open command menu">⌘K</button>
+        <button class="theme" id="theme" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </nav>
+    <main id="main"><slot /></main>
+    <footer class="footer">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span>Built with Astro · <a href={profile.links.github}>GitHub</a></span>
+    </footer>
+  </div>
+
+  <dialog class="palette" id="palette" aria-label="Command menu">
+    <input id="palette-q" placeholder="Jump to…" autocomplete="off" />
+    <ul id="palette-list">
+      {commands.map((c) => <li><a href={c.href}>{c.label}<span>{c.kind}</span></a></li>)}
+    </ul>
+  </dialog>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme')!;
+    const label = () => (themeBtn.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark');
+    label();
+    themeBtn.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', root.dataset.theme);
+      label();
+      document.dispatchEvent(new CustomEvent('themechange'));
+    });
+
+    const dlg = document.getElementById('palette') as HTMLDialogElement;
+    const q = document.getElementById('palette-q') as HTMLInputElement;
+    const items = [...document.querySelectorAll<HTMLAnchorElement>('#palette-list a')];
+    let active = 0;
+    const visible = () => items.filter((a) => a.parentElement!.style.display !== 'none');
+    const mark = () => visible().forEach((a, i) => a.classList.toggle('active', i === active));
+    const open = () => { q.value = ''; filter(); dlg.showModal(); q.focus(); };
+    const filter = () => {
+      const t = q.value.toLowerCase();
+      items.forEach((a) => (a.parentElement!.style.display = a.textContent!.toLowerCase().includes(t) ? '' : 'none'));
+      active = 0; mark();
+    };
+    document.getElementById('open-palette')!.addEventListener('click', open);
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+    });
+    q.addEventListener('input', filter);
+    q.addEventListener('keydown', (e) => {
+      const v = visible();
+      if (e.key === 'ArrowDown') { active = Math.min(active + 1, v.length - 1); mark(); e.preventDefault(); }
+      if (e.key === 'ArrowUp') { active = Math.max(active - 1, 0); mark(); e.preventDefault(); }
+      if (e.key === 'Enter' && v[active]) { v[active].click(); dlg.close(); }
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  </script>
+</body>
+</html>
