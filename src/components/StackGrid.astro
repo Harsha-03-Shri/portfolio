@@ -1,0 +1,22 @@
+---
+// Technology tiles with brand logos from simple-icons (CC0); a text badge where no logo exists.
+import * as icons from 'simple-icons';
+import { stackTiles } from '../data/profile';
+const C = ['#60A5FA', '#2DD4BF', '#F5B83D', '#F472B6'];
+const lookup = icons as unknown as Record<string, { path: string; hex: string } | undefined>;
+---
+<div class="grid">
+  {stackTiles.map(([key, name, detail, badge], i) => {
+    const ic = key ? lookup[key] : undefined;
+    return (
+      <div class="tile" style={`--c:${C[Math.floor(i / 6) % C.length]}`}>
+        <div class="ic" aria-hidden="true">
+          {ic
+            ? <svg viewBox="0 0 24 24" width="20" height="20" fill={`#${ic.hex === '000000' ? '18181B' : ic.hex}`}><path d={ic.path} /></svg>
+            : <span class="txt">{badge}</span>}
+        </div>
+        <b>{name}</b><span>{detail}</span>
+      </div>
+    );
+  })}
+</div>

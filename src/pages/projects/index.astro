@@ -1,9 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import { projects } from '../../data/profile';
+import SystemCard from '../../components/SystemCard.astro';
+import { projects, tools } from '../../data/profile';
+const C = ['#60A5FA', '#2DD4BF', '#F5B83D', '#F472B6'];
 ---
 <Base title="Projects">
-  <header class="cs-head"><h1>Projects</h1><p class="sub">Things I've built to learn how systems work, from cloud backends to a model trained from scratch.</p></header>
-  <div class="cards" style="margin-top:40px">{projects.map((p) => <ProjectCard p={p} />)}</div>
+  <header class="cs-head"><h1>Projects</h1><p class="sub">Things I've built to learn how systems work, from cloud backends to a model trained from scratch, plus tools I built at work.</p></header>
+  <h2 class="h2" style="margin-top:48px">Projects</h2>
+  <div class="sys">
+    {projects.map((p, i) => <SystemCard n={i + 1} color={C[i % 4]} slug={p.slug} title={p.title} text={p.text} href={p.caseStudy ? `/projects/${p.slug}` : undefined} github={p.github} />)}
+  </div>
+  <h2 class="h2">Tools I built at work</h2>
+  <div class="sys">
+    {tools.map((t, i) => <SystemCard n={i + 1} color={C[(i + 2) % 4]} slug={t.slug} title={t.title} text={t.text} href={`/tools/${t.slug}`} />)}
+  </div>
 </Base>

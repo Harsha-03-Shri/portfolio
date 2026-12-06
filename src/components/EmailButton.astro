@@ -5,7 +5,7 @@ import { profile } from '../data/profile';
 interface Props { label?: string; primary?: boolean }
 const { label = 'Email', primary = false } = Astro.props;
 ---
-<a class:list={['btn', { primary }, 'email-btn']} href={`mailto:${profile.email}`} data-email={profile.email} data-label={label}
+<a class:list={['btn', { primary, 'is-address': label === profile.email }, 'email-btn']} href={`mailto:${profile.email}`} data-email={profile.email} data-label={label}
    aria-label={`Email ${profile.email} (click to copy)`}>{label}</a>
 
 <script>

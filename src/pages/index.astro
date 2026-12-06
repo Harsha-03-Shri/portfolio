@@ -1,100 +1,119 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import EmailButton from '../components/EmailButton.astro';
-import { profile, stats, experience, projects, tools, skills, leetcode, educationEntry } from '../data/profile';
+import SystemCard from '../components/SystemCard.astro';
+import StackGrid from '../components/StackGrid.astro';
+import { profile, stats, experience, projects, tools, leetcode, educationEntry } from '../data/profile';
+
+const C = ['#60A5FA', '#2DD4BF', '#F5B83D', '#F472B6'];
+const glyphs = ['{}', '⌘', '✎'];
 const pct = (n: number) => `${((n / leetcode.solved) * 100).toFixed(1)}%`;
 ---
 <Base>
   <section class="hero">
-    <div class="eyebrow">{profile.eyebrow}</div>
-    <h1>{profile.headline} <em>{profile.headlineAccent}</em></h1>
-    <p class="sub">{profile.intro}</p>
-    <div class="meta">
-      <span><span class="dot"></span>{profile.status}</span><span>·</span>
-      <span>{profile.education}</span><span>·</span><span>{profile.location}</span>
+    <div>
+      <div class="eyebrow">{profile.greeting} · <span>{profile.location}</span></div>
+      <h1>{profile.headline} <em>{profile.headlineAccent}</em></h1>
+      <p class="lead">{profile.lead}</p>
+      <p class="sub">{profile.intro}</p>
+      <div class="meta"><span><span class="dot"></span>{profile.status}</span><span>·</span><span>{profile.education}</span></div>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View projects →</a>
+        <a class="btn" href={profile.links.resume} download>Résumé ↓</a>
+        <a class="btn" href={profile.links.github} target="_blank" rel="noopener">GitHub ↗</a>
+        <EmailButton />
+      </div>
     </div>
-    <div class="btns">
-      <a class="btn primary" href={profile.links.resume} download>Download resume</a>
-      <a class="btn" href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
-      {profile.links.linkedin && <a class="btn" href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
-      <a class="btn" href={profile.links.leetcode} target="_blank" rel="noopener">LeetCode</a>
-      <EmailButton />
-    </div>
-    <div class="stats">{stats.map((s) => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}</div>
+
+    <figure class="console" aria-label="Example OpsSense incident">
+      <div class="bar"><span>OpsSense · incident console</span><b>● example incident</b></div>
+      <div class="cb">
+        <div><span class="k">pod</span><span class="v">checkout-7f9c</span> · ns demo</div>
+        <div><span class="k">signal</span><span class="r">OOMKilled · exit 137 · restarts 4</span></div>
+        <div><span class="k">label</span><span class="y">oom_killed</span> · category <span class="v">resources</span></div>
+        <div><span class="k">runbook</span><span class="v">memory-limits.md</span> · via pgvector</div>
+        <div class="opt top"><span>A · raise limits.memory to 1.5 × peak</span><span class="a">Approve</span></div>
+        <div class="opt"><span>B · roll back to previous revision</span><span class="k">dry-run diff</span></div>
+        <div class="opt"><span>C · do nothing and escalate</span><span class="k">manual</span></div>
+        <div class="g" style="margin:6px 0 10px">✓ verify within 120 s · auto-rollback if unhealthy</div>
+      </div>
+      <figcaption class="cap"><span>Human-approved repair, illustrated</span><a href="/projects/opssense">Read the case study ↗</a></figcaption>
+    </figure>
   </section>
 
-  <h2 class="section-title" id="experience">Experience</h2>
-  {experience.map((e) => (
-    <div class="row">
-      <div class="when">{e.when}</div>
+  <div class="stats">{stats.map((s) => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}</div>
+
+  <h2 class="h2" id="stack">Technology stack</h2>
+  <StackGrid />
+
+  <h2 class="h2" id="experience">Experience</h2>
+  <div class="tl">
+    {experience.map((e, i) => (
+      <div class="job" style={`--c:${C[i % C.length]}`}>
+        <div class="sq" aria-hidden="true">{glyphs[i]}</div>
+        <div>
+          <div class="label">{e.when.replace(' — ', ' · ')}</div>
+          <div class="org">{e.org.toUpperCase()}</div>
+          <h3>{e.title}</h3>
+          {e.stack.length > 0 && <div class="chips">{e.stack.map((s) => <span class="chip">{s}</span>)}</div>}
+        </div>
+        <div>
+          {e.projects
+            ? e.projects.map((p) => (
+                <div class="subproj">
+                  <h4>{p.title}</h4>
+                  <ul class="dots">{p.bullets.map((b) => <li>{b}</li>)}</ul>
+                  <div class="chips">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>
+                </div>
+              ))
+            : <ul class="dots">{e.text.split(/(?<=\.)\s+(?=[A-Z])/).map((b) => <li>{b}</li>)}</ul>}
+        </div>
+      </div>
+    ))}
+    <div class="job" style={`--c:${C[2]}`}>
+      <div class="sq" aria-hidden="true">{glyphs[2]}</div>
       <div>
-        <h3>{e.title} · {e.org}</h3>
-        <p>{e.text}</p>
-        {e.stack.length > 0 && <div class="chips">{e.stack.map((s) => <span class="chip">{s}</span>)}</div>}
-        {e.projects?.map((p) => (
-          <div class="subproj">
-            <h4>{p.title}</h4>
-            <ul>{p.bullets.map((b) => <li>{b}</li>)}</ul>
-            <div class="chips">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>
+        <div class="label">{educationEntry.when.replace(' — ', ' · ')}</div>
+        <div class="org">IIIT DHARWAD</div>
+        <h3>{educationEntry.degree}</h3>
+      </div>
+      <ul class="dots">
+        <li>{educationEntry.grade}.</li>
+        <li>{leetcode.solved} LeetCode problems ({leetcode.easy} easy · {leetcode.medium} medium · {leetcode.hard} hard); contest rating {leetcode.rating}, top {leetcode.top}; {leetcode.badge}.
+          <div class="lc-bar" aria-hidden="true">
+            <div style={`width:${pct(leetcode.easy)};background:#22C55E`}></div>
+            <div style={`width:${pct(leetcode.medium)};background:#F59E0B`}></div>
+            <div style={`width:${pct(leetcode.hard)};background:#EF4444`}></div>
           </div>
-        ))}
-      </div>
+          <a href={profile.links.leetcode} target="_blank" rel="noopener" style="color:var(--amber);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em">LeetCode profile ↗</a>
+        </li>
+      </ul>
     </div>
-  ))}
+  </div>
 
-  <h2 class="section-title" id="tools">Tools I built to make work easier</h2>
+  <div class="sh"><h2 class="h2" id="projects">Things I have built</h2><a href="/projects">All projects →</a></div>
+  <div class="sys">
+    {projects.map((p, i) => (
+      <SystemCard n={i + 1} color={C[i % C.length]} slug={p.slug} title={p.title} text={p.text}
+        href={p.caseStudy ? `/projects/${p.slug}` : undefined} github={p.github} />
+    ))}
+  </div>
+
+  <h2 class="h2" id="tools">Tools I built at work</h2>
   <p class="section-note">Small tools I built on my own initiative to remove daily busywork. Write-ups use generic names; no employer systems or data are shown.</p>
-  <div class="cards">
-    {tools.map((t) => (
-      <article class="card tool">
-        <div class="lab">Work tool</div>
-        <h3>{t.title}</h3>
-        <p>{t.text}</p>
-        <div class="chips">{t.stack.map((s) => <span class="chip">{s}</span>)}</div>
-        <div class="more"><a href={`/tools/${t.slug}`}>Read case study →</a></div>
-      </article>
+  <div class="sys">
+    {tools.map((t, i) => (
+      <SystemCard n={i + 1} color={C[(i + 2) % C.length]} slug={t.slug} title={t.title} text={t.text} href={`/tools/${t.slug}`} />
     ))}
-  </div>
-
-  <h2 class="section-title" id="projects">Selected projects</h2>
-  <div class="cards">{projects.map((p) => <ProjectCard p={p} />)}</div>
-
-  <h2 class="section-title" id="skills">Skills</h2>
-  <div class="skills">
-    {skills.map((g) => (
-      <div><h4>{g.group}</h4><div class="chips" style="margin-top:0">{g.items.map((s) => <span class="chip">{s}</span>)}</div></div>
-    ))}
-  </div>
-
-  <h2 class="section-title" id="education">Education &amp; problem solving</h2>
-  <div class="two">
-    <div class="panel">
-      <div class="small">EDUCATION · {educationEntry.when}</div>
-      <h3 style="font-family:var(--serif);font-size:22px;margin-top:10px">{educationEntry.school}</h3>
-      <p style="color:var(--muted);margin-top:6px">{educationEntry.degree}</p>
-      <p style="margin-top:14px;font-family:var(--serif);font-size:28px">{educationEntry.grade}</p>
-    </div>
-    <a class="panel" href={profile.links.leetcode} target="_blank" rel="noopener" style="display:block">
-      <div class="small">LEETCODE</div>
-      <div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span class="big">{leetcode.solved}</span><span style="color:var(--muted)">problems solved</span></div>
-      <div class="bar" aria-hidden="true">
-        <div style={`width:${pct(leetcode.easy)};background:#22C55E`}></div>
-        <div style={`width:${pct(leetcode.medium)};background:#F59E0B`}></div>
-        <div style={`width:${pct(leetcode.hard)};background:#EF4444`}></div>
-      </div>
-      <div class="small">{leetcode.easy} easy · {leetcode.medium} medium · {leetcode.hard} hard</div>
-      <p style="margin-top:14px;color:var(--muted)">Contest rating <b style="color:var(--text)">{leetcode.rating}</b> · top {leetcode.top} · {leetcode.badge}</p>
-    </a>
   </div>
 
   <section class="contact" id="contact">
-    <h2>Let's talk.</h2>
-    <p>I'm looking for backend and platform engineering roles where I can own systems end to end. The fastest way to reach me is email: copy the address, or open a Gmail draft.</p>
+    <h2 class="h2">Let's talk.</h2>
+    <p>I'm looking for backend and platform engineering roles where I can own systems end to end. Email is the fastest way to reach me.</p>
     <div class="btns">
       <EmailButton primary label={profile.email} />
-      <a class="btn" href={`https://mail.google.com/mail/?view=cm&to=${profile.email}`} target="_blank" rel="noopener">Open in Gmail</a>
-      <a class="btn" href={profile.links.resume} download>Resume (PDF)</a>
+      <a class="btn" href={`https://mail.google.com/mail/?view=cm&to=${profile.email}`} target="_blank" rel="noopener">Open in Gmail ↗</a>
+      <a class="btn" href={profile.links.resume} download>Résumé ↓</a>
     </div>
   </section>
 </Base>

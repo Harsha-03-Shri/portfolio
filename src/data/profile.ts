@@ -3,10 +3,11 @@
 export const profile = {
   name: 'H Shri Harsha',
   eyebrow: 'Software Engineer · Boeing',
+  greeting: "Hi, I'm H Shri Harsha",
+  lead: 'Software Engineer at Boeing, building event-driven services and data pipelines on AWS.',
   headline: 'I build backend systems end to end,',
   headlineAccent: 'and the tools that make them easier to run.',
   intro:
-    'At Boeing I build event-driven services and data pipelines on AWS, from ingestion to the dashboard. ' +
     'Outside work I learn by building from first principles: an AI that diagnoses Kubernetes incidents, ' +
     'trained from scratch, and tools that take the busywork out of my day.',
   status: 'Open to backend & platform roles',
@@ -25,7 +26,7 @@ export const stats = [
   { value: '10k+', label: 'events a day on AWS SQS' },
   { value: '2d → 2h', label: 'release execution time' },
   { value: '400+', label: 'users on a platform I built' },
-  { value: '−35%', label: 'review response latency' },
+  { value: '758', label: 'LeetCode solved · 1647 rating' },
 ];
 
 export const experience = [
@@ -138,3 +139,23 @@ export const skills = [
 export const leetcode = { solved: 758, easy: 286, medium: 437, hard: 35, rating: 1647, top: '19%', badge: '365-day streak badge' };
 
 export const educationEntry = { school: 'Indian Institute of Information Technology, Dharwad', degree: 'B.Tech, Computer Science and Engineering', when: '2022 — 2026', grade: 'CGPA 8.68' };
+
+// Short labelled rows shown on the numbered "Things I have built" cards.
+export const facts: Record<string, [string, string][]> = {
+  opssense: [['Model', '6M-param GPT · own BPE tokenizer · ONNX int8'], ['Platform', 'EKS · RDS + pgvector · Terraform · Jenkins'], ['Controls', 'read-only harness · approvals · auto-rollback']],
+  mlera: [['Backend', 'FastAPI · Lambda · SQS-buffered writes'], ['Data', 'RDS · Redis cache'], ['Delivery', 'SNS/SQS → SMTP notifications']],
+  notification: [['Channels', 'Email · FCM · APN'], ['Messaging', 'Kafka · dead-letter queue'], ['Storage', 'Cassandra']],
+  leo: [['Speech', 'browser VAD · faster-whisper · Kokoro TTS'], ['Brain', 'streaming LLM tutor over WebSocket'], ['Output', 'live Mermaid whiteboard · takeaways']],
+  'agent-issue-tracker': [['Interface', 'MCP server · CLI · one service core'], ['Safety', 'preview-then-confirm · single-use plans'], ['Testing', '43 properties · fast-check']],
+  mdtopdf: [['Runs', 'fully in the browser · zero install'], ['Renders', 'local images · Mermaid · wide code'], ['Safety', 'XSS-safe parser · nothing uploaded']],
+};
+
+// Technology grid: simple-icons key (or null for a text badge), name, detail.
+export const stackTiles: [string | null, string, string, string?][] = [
+  ['siPython', 'Python', 'FastAPI · pytest'], ['siTypescript', 'TypeScript', 'Node.js · React'], ['siCplusplus', 'C++', 'Systems · DSA'],
+  ['siFastapi', 'FastAPI', 'REST · async services'], ['siGraphql', 'GraphQL', 'Typed APIs'], [null, 'AWS', 'SQS · SNS · Lambda · RDS · EKS', 'aws'],
+  ['siApachekafka', 'Kafka', 'Events · streaming'], ['siRedis', 'Redis', 'Caching · job state'], ['siPostgresql', 'PostgreSQL', 'pgvector · partitioning'],
+  ['siNeo4j', 'Neo4j', 'Graph traversal'], ['siDocker', 'Docker', 'Containers'], ['siKubernetes', 'Kubernetes', 'EKS · RBAC · Helm'],
+  ['siTerraform', 'Terraform', 'Infrastructure as code'], ['siJenkins', 'Jenkins', 'CI/CD pipelines'], ['siGitlab', 'GitLab CI/CD', 'Pipelines · APIs'],
+  ['siPytorch', 'PyTorch', 'Training from scratch'], ['siOnnx', 'ONNX Runtime', 'int8 inference'], [null, 'MCP', 'Agent tool servers', 'MCP'],
+];

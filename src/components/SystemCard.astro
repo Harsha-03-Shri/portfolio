@@ -1,0 +1,18 @@
+---
+// Numbered card with labelled fact rows, used for projects and work tools.
+import { facts } from '../data/profile';
+interface Props { n: number; color: string; slug: string; title: string; text: string; href?: string; github?: string }
+const { n, color, slug, title, text, href, github } = Astro.props;
+const rows = facts[slug] ?? [];
+---
+<article class="sc" style={`--c:${color}`}>
+  <div class="t"><span class="n">{String(n).padStart(2, '0')}</span><h3>{title}</h3></div>
+  <p>{text}</p>
+  <div class="kv">{rows.map(([k, v]) => <div><span>{k}</span><span>{v}</span></div>)}</div>
+  {(href || github) && (
+    <div class="links">
+      {href && <a href={href}>Case study ↗</a>}
+      {github && <a href={github} target="_blank" rel="noopener">GitHub ↗</a>}
+    </div>
+  )}
+</article>

@@ -33,7 +33,7 @@ const commands = [
   <meta property="og:type" content="website" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script is:inline>
-    document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
   </script>
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: 'Software Engineer',
@@ -45,20 +45,21 @@ const commands = [
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <nav class="nav" aria-label="Main">
-      <a class="name" href="/">{profile.name}</a>
+      <a class="mark" href="/" aria-label={`${profile.name}, home`}>SH</a>
       <div class="links">
+        <a class:list={['hide-sm', { on: Astro.url.pathname === '/' }]} href="/">Home</a>
         <a class="hide-sm" href="/#experience">Experience</a>
-        <a class="hide-sm" href="/#projects">Projects</a>
+        <a class:list={['hide-sm', { on: Astro.url.pathname.startsWith('/projects') }]} href="/#projects">Projects</a>
         <a class="hide-sm" href="/#tools">Tools</a>
-        <a href="/resume">Resume</a>
+        <a class:list={[{ on: Astro.url.pathname.startsWith('/resume') }]} href="/resume">Résumé</a>
         <button class="kbd" id="open-palette" aria-label="Open command menu">⌘K</button>
         <button class="theme" id="theme" aria-label="Toggle dark mode">Dark</button>
       </div>
     </nav>
     <main id="main"><slot /></main>
     <footer class="footer">
-      <span>© {new Date().getFullYear()} {profile.name}</span>
-      <span>Built with Astro · <a href={profile.links.github}>GitHub</a></span>
+      <span>{profile.name} · {profile.location}</span>
+      <a href="#main">Back to top ↑</a>
     </footer>
   </div>
 
@@ -72,10 +73,10 @@ const commands = [
   <script>
     const root = document.documentElement;
     const themeBtn = document.getElementById('theme')!;
-    const label = () => (themeBtn.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark');
+    const label = () => (themeBtn.textContent = root.dataset.theme === 'light' ? 'Dark' : 'Light');
     label();
     themeBtn.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
       localStorage.setItem('theme', root.dataset.theme);
       label();
       document.dispatchEvent(new CustomEvent('themechange'));

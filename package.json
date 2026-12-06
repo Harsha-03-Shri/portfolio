@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "astro": "^7.4.14",
-    "mermaid": "^12.4.1"
+    "mermaid": "^12.4.1",
+    "simple-icons": "^16.39.0"
   },
   "devDependencies": {
     "computer-modern": "^0.1.3"
