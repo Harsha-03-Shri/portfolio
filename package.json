@@ -7,10 +7,14 @@
     "check:content": "bash scripts/check-confidential.sh && bash scripts/check-placeholders.sh",
     "build": "bash scripts/check-placeholders.sh && astro build",
     "build:draft": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "resume": "google-chrome-stable --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=3000 --print-to-pdf=public/resume.pdf resume/resume.html"
   },
   "dependencies": {
     "astro": "^7.4.14",
     "mermaid": "^12.4.1"
+  },
+  "devDependencies": {
+    "computer-modern": "^0.1.3"
   }
 }

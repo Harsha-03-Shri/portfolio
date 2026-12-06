@@ -44,13 +44,20 @@ export const experience = [
     when: '2025 — 2026',
     title: 'Software Developer Apprentice',
     org: 'Boeing',
-    text:
-      'ETL pipeline and real-time dashboard for CI/CD pipeline analytics, with concurrent background jobs ' +
-      'tracked in Redis across pods.',
-    stack: ['GraphQL', 'OAuth 2.0', 'Redis', 'FastAPI', 'React'],
+    text: 'Two projects, each owned end to end:',
+    stack: [],
+    // Internal project names are kept off the site on purpose; see PLAN.md, "Privacy and confidentiality rules".
     projects: [
       {
-        // Internal name kept off the site on purpose; see PLAN.md, "Privacy and confidentiality rules".
+        title: 'CI/CD pipeline analytics dashboard',
+        stack: ['FastAPI', 'React', 'GraphQL', 'OAuth 2.0', 'Redis', 'SOAP/SQL'],
+        bullets: [
+          'Built an ETL pipeline that extracts CI/CD pipeline data from GitLab GraphQL/REST APIs (OAuth 2.0 PKCE) and turns it into automated verification and artifact-traceability reports.',
+          'Served it through a real-time React + FastAPI dashboard, with concurrent background processing on thread pools and Redis-backed job state and progress tracking across distributed pods.',
+          'Integrated SOAP/SQL data gateways and enterprise SSO for interoperability with legacy systems.',
+        ],
+      },
+      {
         title: 'Simulation data-flow explorer',
         stack: ['FastAPI', 'Neo4j', 'Docker', 'React Flow'],
         bullets: [

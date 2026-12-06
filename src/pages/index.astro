@@ -31,7 +31,7 @@ const pct = (n: number) => `${((n / leetcode.solved) * 100).toFixed(1)}%`;
       <div>
         <h3>{e.title} · {e.org}</h3>
         <p>{e.text}</p>
-        <div class="chips">{e.stack.map((s) => <span class="chip">{s}</span>)}</div>
+        {e.stack.length > 0 && <div class="chips">{e.stack.map((s) => <span class="chip">{s}</span>)}</div>}
         {e.projects?.map((p) => (
           <div class="subproj">
             <h4>{p.title}</h4>
@@ -92,7 +92,7 @@ const pct = (n: number) => `${((n / leetcode.solved) * 100).toFixed(1)}%`;
     <h2>Let's talk.</h2>
     <p>I'm looking for backend and platform engineering roles where I can own systems end to end. The fastest way to reach me is email: copy the address, or open a Gmail draft.</p>
     <div class="btns">
-      <EmailButton primary label={`Copy ${profile.email}`} />
+      <EmailButton primary label={profile.email} />
       <a class="btn" href={`https://mail.google.com/mail/?view=cm&to=${profile.email}`} target="_blank" rel="noopener">Open in Gmail</a>
       <a class="btn" href={profile.links.resume} download>Resume (PDF)</a>
     </div>

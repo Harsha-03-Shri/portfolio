@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Source of public/resume.pdf. Rebuild with: npm run resume -->
+<html lang="en"><head><meta charset="utf-8"><title>H Shri Harsha — Resume</title>
+<link rel="stylesheet" href="../node_modules/computer-modern/cmu-serif.css">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "CMU Serif", serif; font-weight: 500; font-size: 10pt; line-height: 1.2; color: #000; }
+.page { width: 210mm; padding: 9mm 14mm 6mm; }
+b, strong { font-weight: 700; }
+h1 { text-align: center; color: #1F5FA9; font-size: 19pt; font-weight: 700; letter-spacing: .2pt; }
+.contact { text-align: center; font-size: 10pt; margin-top: 1pt; }
+.contact span + span { margin-left: 14pt; }
+h2 { color: #1F5FA9; font-size: 12pt; font-weight: 700; border-bottom: .6pt solid #1F5FA9; margin: 6pt 0 2.5pt; padding-bottom: .5pt; }
+.head { display: flex; justify-content: space-between; font-weight: 700; margin-top: 3pt; }
+.head span { font-weight: 500; }
+.head .n { font-weight: 500; } .head .n b { font-weight: 700; }
+ul { margin: 1.5pt 0 0 15pt; } li { margin: .6pt 0; padding-left: 2pt; text-align: justify; }
+p.sum { text-align: justify; }
+.skills p { margin: .6pt 0; }
+.edu .row { display: flex; justify-content: space-between; } .edu .block { margin-top: 1.5pt; }
+</style></head><body><div class="page">
+
+<h1>H Shri Harsha</h1>
+<div class="contact"><span>shrih814@gmail.com</span><span>+91-9113593508</span><span>github.com/Harsha-03-Shri</span><span>Bangalore, India</span></div>
+
+<h2>Summary</h2>
+<p class="sum">Software engineer building event-driven backends and data pipelines on <b>AWS</b>. Built and run an <b>SQS</b>-based pipeline processing 10,000+ events daily with idempotency, retries, and dead-letter queues, plus large-scale data ingestion and real-time dashboards. Focused on reliable, observable services owned end to end, from ingestion to visualization.</p>
+
+<h2>Experience</h2>
+<div class="head"><div class="n"><b>Software Engineer I</b> — Boeing</div><span>(2026 – Present)</span></div>
+<ul>
+<li>Built the event-driven workflow backend processing <b>10,000+ events daily</b> on <b>AWS SQS</b> with a transactional outbox, designed for durable, decoupled delivery: idempotent consumers, optimistic concurrency, retries, deduplication, and <b>dead-letter queues</b> for failure isolation and recovery.</li>
+<li>Built the platform’s first end-to-end data flow spanning ingestion, event processing, persistence, and UI, supporting 1,000+ annual audits and 5,000+ evidence records; cut release execution time from <b>2 days to under 2 hours</b>.</li>
+<li>Designed and built a full-stack engineering quality platform used by <b>400+</b> auditors and engineering leaders, with <b>Python/FastAPI</b> services and <b>React/TypeScript</b> interfaces for workflows, approvals, and corrective actions; reduced audit response latency by <b>35%</b>.</li>
+</ul>
+<div class="head"><div class="n"><b>Software Developer Apprentice</b> — Boeing</div><span>(2025 – 2026)</span></div>
+<ul>
+<li><b>SQE Dashboard (CI/CD pipeline analytics)</b>: Built an <b>ETL pipeline</b> that extracts CI/CD pipeline data from GitLab <b>GraphQL/REST</b> APIs (<b>OAuth 2.0</b> PKCE), transforms it into automated verification and artifact-traceability reports, and serves it through a real-time <b>React + FastAPI</b> dashboard. Designed concurrent background processing with thread pools and <b>Redis</b>-backed job state and progress tracking across distributed pods. Integrated <b>SOAP/SQL</b> data gateways and Okta SSO for legacy-system interoperability.</li>
+<li><b>BSIM Data Flow Tool</b>: Moved parsing of <b>2M+-variable</b> YAML datasets to the server, eliminating browser crashes from client-side processing, and modelled highly connected model-variable relationships in <b>Neo4j</b> (<b>Docker</b>) behind a <b>FastAPI</b> backend for fast traversal. Built a <b>React Flow</b> graph explorer with wildcard search and regex filtering.</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="head"><div class="n"><b>OpsSense</b> — PyTorch, FastAPI, Kubernetes (EKS), Terraform, PostgreSQL + pgvector, Jenkins</div><span>(2026)</span></div>
+<ul>
+<li>Trained a <b>6M-parameter transformer from scratch</b> (own byte-level BPE tokenizer) to diagnose <b>40+ Kubernetes failure types</b>; served via <b>FastAPI</b> with <b>ONNX int8</b> quantization.</li>
+<li>Built an agent harness that gathers evidence with <b>read-only</b> tools and retrieves runbooks via <b>pgvector</b>; repairs apply only after <b>human approval</b>, with <b>optimistic concurrency</b> and <b>automatic rollback</b>.</li>
+<li>Provisioned <b>AWS EKS, RDS and ECR</b> with <b>Terraform</b>; a <b>Jenkins</b> pipeline (set up by <b>Ansible</b>) deploys via <b>Helm</b> on every push.</li>
+</ul>
+<div class="head"><div class="n"><b>MLera</b></div><span>(2025)</span></div>
+<ul>
+<li>Designed a fault-tolerant AWS architecture with VPC, ALB, <b>Lambda</b> (asynchronous DB writes buffered through <b>SQS</b>), <b>Redis</b> caching, and <b>RDS</b>.</li>
+<li>Implemented decoupled, event-driven notifications with <b>SNS/SQS/Lambda</b> for SMTP delivery across microservices.</li>
+<li>Built a no-code ML teaching platform with <b>React</b> and <b>FastAPI</b>, using <b>Scikit-learn</b> for interactive model training and evaluation.</li>
+</ul>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+<p><b>Languages:</b> Python · C++ · JavaScript/TypeScript · C · Bash</p>
+<p><b>Cloud &amp; Infra:</b> AWS (SQS, SNS, Lambda, RDS, VPC, ALB, EKS) · Docker · Kubernetes · Terraform · GitLab CI/CD · Jenkins</p>
+<p><b>Data &amp; Messaging:</b> SQS/SNS · Redis · MySQL · PostgreSQL (pgvector) · Neo4j · Pandas · NumPy</p>
+<p><b>Distributed Systems:</b> Event-driven architecture · Transactional outbox · Idempotency · Retries &amp; DLQs · Concurrency control</p>
+<p><b>Backend &amp; APIs:</b> FastAPI · Node.js · Express.js · GraphQL · REST · SOAP · OAuth 2.0</p>
+<p><b>ML, Frontend &amp; Visualization:</b> PyTorch · ONNX · Scikit-learn · React · React Flow · shadcn/ui · Matplotlib</p>
+</div>
+
+<h2>Education</h2>
+<div class="edu">
+<div class="block"><div class="row"><b>Indian Institute of Information Technology, Dharwad</b><span>(2022 – 2026)</span></div><div class="row"><span>B.Tech in Computer Science and Engineering</span><span>CGPA: 8.68</span></div></div>
+<div class="block"><div class="row"><b>Base PU College</b></div><div class="row"><span>Intermediate Education, Karnataka State Board</span><span>96%</span></div></div>
+<div class="block"><div class="row"><b>Kendriya Vidyalaya</b></div><div class="row"><span>Secondary Education, CBSE</span><span>CGPA: 8.9</span></div></div>
+</div>
+</div></body></html>
