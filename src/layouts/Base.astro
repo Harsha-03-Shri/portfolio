@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile, projects, tools } from '../data/profile';
+import Avatar from '../components/Avatar.astro';
 
 interface Props { title?: string; description?: string }
 const { title, description = `${profile.name}: ${profile.eyebrow}. ${profile.headline} ${profile.headlineAccent}` } = Astro.props;
@@ -62,6 +63,8 @@ const commands = [
       <a href="#main">Back to top ↑</a>
     </footer>
   </div>
+
+  <Avatar />
 
   <dialog class="palette" id="palette" aria-label="Command menu">
     <input id="palette-q" placeholder="Jump to…" autocomplete="off" />

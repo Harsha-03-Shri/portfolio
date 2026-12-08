@@ -1,0 +1,198 @@
+---
+// A small cartoon companion that sits on the current heading, hops to the next
+// one as the visitor scrolls, points down while idle and moonwalks along the heading after a pause.
+---
+<div id="av" data-mode="point" aria-hidden="true" hidden>
+  <div class="av-in"><div class="av-j">
+    <div class="av-leg" style="left:22px"><i></i><b></b></div>
+    <div class="av-leg" style="left:40px;animation-delay:-.8s"><i></i><b></b></div>
+    <div class="av-body"><i></i><b></b></div>
+    <div class="av-arm av-l"><div><i></i><b></b></div></div>
+    <div class="av-arm av-r"><div><i></i><b></b><u></u></div></div>
+    <div class="av-head">
+      <div class="av-ears"></div>
+      <div class="av-face"><i></i></div>
+      <div class="av-hair"></div>
+      <div class="av-hat"><i></i><b></b></div>
+      <div class="av-shades"><i></i><i></i></div>
+      <div class="av-tache"></div>
+      <div class="av-mouth"></div>
+    </div>
+  </div></div>
+</div>
+<div id="av-say" aria-hidden="true" hidden></div>
+
+<style is:global>
+  #av { position: absolute; z-index: 5; width: 72px; height: 86px; pointer-events: none;
+    --skin: #C48A64; --hair: #2A1C16; --kur: #DCD8EA; --kur2: #B9B2CF;
+    transition: top .55s cubic-bezier(.5,-.55,.5,1.25), left .55s ease; }
+  #av.walk { transition: left 2s linear; }
+  #av * { position: absolute; display: block; }
+  .av-in { inset: 0; transform: scale(.7); transform-origin: 36px 66px; }
+  .av-j { inset: 0; transform-origin: 50% 70%; }
+  .av-j.jump { animation: av-jump .65s ease-out; }
+  /* Moonwalk: stand up, lean the way he faces, glide backwards. Drawn facing left; flipped when gliding left. */
+  .av-in, .av-j { transition: transform .3s; }
+  #av[data-flip='1'] .av-in { transform: scale(-.7, .7); }
+  #av[data-mode='moon'] .av-j { transform: translateY(-12px) rotate(-7deg); }
+  #av[data-mode='moon'] .av-leg { animation: av-moonleg .7s linear infinite; }
+  #av[data-mode='moon'] .av-leg + .av-leg { animation-delay: -.35s !important; }
+  #av[data-mode='moon'] .av-l { transform: rotate(18deg); }
+  #av[data-mode='moon'] .av-r { transform: rotate(-18deg); }
+
+  .av-leg { top: 66px; width: 10px; height: 18px; transform-origin: 50% 0; animation: av-swing 1.6s ease-in-out infinite; }
+  .av-leg i { width: 10px; height: 13px; border-radius: 0 0 4px 4px; background: #EEECF4; box-shadow: 0 0 0 1px var(--kur2); }
+  .av-leg b { top: 13px; width: 13px; height: 5px; border-radius: 3px; background: var(--hair); }
+
+  .av-body { left: 16px; top: 40px; width: 40px; height: 30px; border-radius: 12px 12px 6px 6px; background-color: var(--kur);
+    background-image: radial-gradient(var(--kur2) 1px, transparent 1.3px); background-size: 6px 6px;
+    transform-origin: 50% 100%; animation: av-breathe 3s ease-in-out infinite; }
+  .av-body i { left: 18px; top: 4px; width: 4px; height: 26px; background: var(--kur2); }
+  .av-body b { left: 11px; top: 0; width: 18px; height: 5px; border-radius: 3px; background: #EEECF4; border: 1px solid var(--kur2); }
+
+  .av-arm { top: 44px; width: 10px; height: 30px; transform-origin: 50% 3px; transition: transform .25s cubic-bezier(.34,1.5,.64,1); }
+  .av-arm > div { inset: 0; transform-origin: 50% 3px; }
+  .av-arm i { width: 10px; height: 20px; border-radius: 5px; background: var(--kur); box-shadow: 0 0 0 1px var(--kur2); }
+  .av-arm b { left: .5px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: var(--skin); }
+  .av-arm u { left: 3.5px; top: 25px; width: 3px; height: 9px; border-radius: 2px; background: var(--skin); opacity: 0; }
+  .av-l { left: 10px; transform: rotate(150deg); }
+  .av-r { left: 52px; transform: rotate(-8deg); }
+  #av[data-mode='point'] .av-l { transform: rotate(8deg); }
+  #av[data-mode='point'] .av-r { transform: rotate(-42deg); }
+  #av[data-mode='point'] .av-r > div { animation: av-poke .7s ease-in-out infinite; }
+  #av[data-mode='point'] .av-r u { opacity: 1; }
+  #av[data-mode='whee'] .av-r { transform: rotate(-150deg); }
+  #av[data-mode='hi'] .av-l > div, #av[data-mode='done'] .av-l > div,
+  #av[data-mode='moon'] .av-arm > div { animation: av-wave 1.4s ease-in-out infinite; }
+
+  .av-head { left: 17px; top: 4px; width: 38px; height: 40px; transform-origin: 50% 100%; animation: av-nod 5s ease-in-out infinite; }
+  .av-ears { left: -3px; top: 16px; width: 44px; height: 9px; border-radius: 5px; background: var(--skin); }
+  .av-face { inset: 0; border-radius: 15px 15px 16px 16px; background: var(--skin); overflow: hidden; }
+  .av-face i { left: 0; right: 0; bottom: 0; height: 15px; border-radius: 4px 4px 0 0; background: rgba(42,28,22,.2); }
+  .av-hair { left: -2px; top: 4px; width: 42px; height: 11px; border-radius: 4px; background: var(--hair); }
+  .av-hat { left: -8px; top: -14px; width: 54px; height: 24px; }
+  .av-hat i { left: 10px; top: 0; width: 34px; height: 19px; border-radius: 9px 9px 2px 2px; background: #D8B67A; border-bottom: 5px solid var(--hair); box-sizing: border-box; }
+  .av-hat b { left: 0; top: 16px; width: 54px; height: 7px; border-radius: 50%; background: #C9A466; }
+  .av-shades { left: 3px; top: 16px; width: 32px; height: 10px; border-top: 2px solid #050505; transition: transform .15s; }
+  .av-shades i { top: -1px; width: 14px; height: 10px; border-radius: 3px 3px 6px 6px; background: linear-gradient(135deg, #3B4A63 0 30%, #0B0B0E 31%); border: 1px solid #050505; box-sizing: border-box; }
+  .av-shades i:last-child { right: 0; }
+  #av[data-dir='1'] .av-shades { transform: translateY(1px); } #av[data-dir='-1'] .av-shades { transform: translateY(-1px); }
+  .av-tache { left: 11px; top: 29px; width: 16px; height: 3px; border-radius: 4px 4px 1px 1px; background: var(--hair); opacity: .75; }
+  .av-mouth { left: 15px; top: 33px; width: 8px; height: 3px; border-radius: 4px; background: #8A3B3B; transition: height .15s; }
+  #av[data-mode='whee'] .av-mouth { height: 7px; }
+
+  #av-say { position: absolute; z-index: 5; pointer-events: none; white-space: nowrap; font: 11px var(--mono); letter-spacing: .06em;
+    text-transform: uppercase; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); padding: 4px 8px;
+    transition: top .55s cubic-bezier(.4,0,.2,1), left .3s, opacity .2s; }
+  #av.walk + #av-say { transition: left 2s linear, top .3s, opacity .2s; }
+  #av-say.off { opacity: 0; }
+
+  @keyframes av-breathe { 50% { transform: scaleY(1.05); } }
+  @keyframes av-nod { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @keyframes av-swing { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+  @keyframes av-poke { 50% { transform: translateY(6px); } }
+  @keyframes av-wave { 0%,100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+  @keyframes av-moonleg { 0%,100% { transform: translateX(-6px) rotate(0deg); } 50% { transform: translateX(6px) rotate(-22deg); } }
+  @keyframes av-jump { 0% { transform: scale(1.15,.8); } 25% { transform: translate(18px,-28px) rotate(90deg); } 60% { transform: translate(10px,-10px) rotate(330deg); } 85% { transform: rotate(360deg) scale(1.16,.8); } 100% { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { #av, #av * { animation: none !important; transition: none !important; } }
+  @media print { #av, #av-say { display: none !important; } }
+</style>
+
+<script>
+  const av = document.getElementById('av')!;
+  const say = document.getElementById('av-say')!;
+  const jumper = av.querySelector<HTMLElement>('.av-j')!;
+  const heads = [...document.querySelectorAll<HTMLElement>('main h1, main h2')].filter((h) => h.offsetParent && h.textContent!.trim());
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (heads.length) {
+    const first = !sessionStorage.getItem('av-hi');
+    sessionStorage.setItem('av-hi', '1');
+    const page = document.title.includes(' · ') && location.pathname !== '/' ? document.title.split(' · ')[0] : 'Home';
+    let cur = -1, dir = 0, lastY = scrollY, dancing = false, dx = 0;
+    let greet = first ? 'Hi!' : `${page}, here we go`;
+    let idleT = 0, danceT = 0, walkT = 0;
+
+    // First line of a heading, in document coordinates.
+    const line = (h: HTMLElement) => {
+      const r = document.createRange(); r.selectNodeContents(h);
+      const rects = [...r.getClientRects()].filter((b) => b.width > 0);
+      const t = rects.length ? rects[0].top : h.getBoundingClientRect().top;
+      const row = rects.filter((b) => Math.abs(b.top - t) < 12);
+      const left = row.length ? Math.min(...row.map((b) => b.left)) : h.getBoundingClientRect().left;
+      const right = row.length ? Math.max(...row.map((b) => b.right)) : left + 100;
+      // If something sits right above the heading (an eyebrow, a back link), keep clear of it.
+      const p = h.previousElementSibling?.getBoundingClientRect();
+      const crowded = !!p && p.width > 0 && t - p.bottom < 44;
+      let lo = left, hi = Math.max(left, right - 54);
+      if (crowded) {
+        const pr = document.createRange(); pr.selectNodeContents(h.previousElementSibling!);
+        lo = Math.min(hi, Math.max(lo, pr.getBoundingClientRect().right + 12));
+      }
+      return { seat: Math.min(6, parseFloat(getComputedStyle(h).fontSize) * 0.11), top: t + scrollY, left: left + scrollX, lo: lo + scrollX, hi: hi + scrollX, base: (crowded ? hi : lo) + scrollX };
+    };
+    const short = (s: string) => { s = s.trim().replace(/\s+/g, ' '); return s.length > 26 ? s.slice(0, 25) + '…' : s; };
+
+    const place = () => {
+      const l = line(heads[cur]);
+      const x = l.base + 2 + dx;                       // left edge of the visible figure
+      av.style.left = `${x - 11}px`;
+      av.style.top = `${l.top + l.seat - 66}px`;
+      const mode = dir ? 'whee' : greet === 'Hi!' ? 'hi' : dancing ? 'moon' : cur < heads.length - 1 ? 'point' : 'done';
+      av.dataset.mode = mode; av.dataset.dir = String(dir);
+      say.textContent = greet || (dancing ? "Let's vibe together"
+        : cur < heads.length - 1 ? `Psst. ${short(heads[cur + 1].textContent!)} is down there`
+        : 'That is the whole page. Nice scrolling.');
+      say.classList.toggle('off', dir !== 0);
+      const w = say.offsetWidth, max = document.documentElement.clientWidth - w - 8;
+      let sx = dancing ? Math.max(8, x - 40) : x + 58, sy = dancing ? l.top - 84 : l.top - 34;
+      if (sx > max) { sx = Math.max(8, max); sy = l.top - 84; }
+      say.style.left = `${sx}px`; say.style.top = `${sy}px`;
+    };
+
+    const stopDance = () => {
+      clearTimeout(danceT); clearInterval(walkT);
+      dancing = false; dx = 0; av.classList.remove('walk'); av.dataset.flip = '0';
+      if (!calm) danceT = window.setTimeout(startDance, 4000);
+    };
+    const startDance = () => {
+      const l = line(heads[cur]);
+      const a = l.lo - l.base, b = l.hi - l.base;      // stay on the heading's first line
+      let flip = l.base === l.lo;
+      dancing = true; greet = ''; av.classList.add('walk'); dx = flip ? b : a; av.dataset.flip = flip ? '0' : '1'; place();
+      walkT = window.setInterval(() => { flip = !flip; dx = flip ? b : a; av.dataset.flip = flip ? '0' : '1'; place(); }, 2000);
+    };
+    const jump = () => {
+      if (calm) return;
+      jumper.classList.remove('jump'); void jumper.offsetWidth; jumper.classList.add('jump');
+    };
+
+    const pick = () => {
+      let i = 0;
+      if (scrollY < 40) return 0;
+      heads.forEach((h, k) => { if (h.getBoundingClientRect().top < innerHeight * 0.78) i = k; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = heads.length - 1;
+      return i;
+    };
+    const onScroll = () => {
+      const d = scrollY - lastY; lastY = scrollY;
+      if (d) { dir = d > 0 ? 1 : -1; if (greet === 'Hi!') greet = ''; stopDance(); }
+      const next = pick();
+      if (next !== cur) { const was = cur; cur = next; if (was >= 0) { greet = ''; jump(); } }
+      place();
+      clearTimeout(idleT);
+      idleT = window.setTimeout(() => { dir = 0; place(); }, 170);
+    };
+
+    cur = pick();
+    av.hidden = false; say.hidden = false;
+    place(); stopDance();
+    if (!first) jump();
+    setTimeout(() => { greet = ''; place(); }, first ? 2600 : 1800);
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', place);
+    addEventListener('load', place);
+    document.fonts?.ready.then(place);
+    new ResizeObserver(place).observe(document.body);
+  }
+</script>
